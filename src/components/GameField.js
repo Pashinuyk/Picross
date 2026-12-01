@@ -147,14 +147,28 @@ const ButtonAction = (OGtable, table, change, el, value) => {
   
   const newTable = table.map(row => [...row])
 
+  if (value == 0) {
+    if (OGtable[row][col] != 1) change(ChangeSolMatrix(newTable, 3, row, col))
+    else change(ChangeSolMatrix(newTable, 1, row, col))
+  }
+
+  else if (value == 2) {
+    if (newTable[row][col] == 0) change(ChangeSolMatrix(newTable, 2, row, col))
+    else if (newTable[row][col] == 2) change(ChangeSolMatrix(newTable, 0, row, col))
+  }
+
+/*
   if (OGtable[row][col] != 1 && value == 0) {
     change(ChangeSolMatrix(newTable, 3, row, col))
-  } 
+  }
+   
   else if (newTable[row][col] == 0 && value == 2) change(ChangeSolMatrix(newTable, 2, row, col))
   else if (newTable[row][col] == 2 && value == 2) change(ChangeSolMatrix(newTable, 0, row, col))
   else change(ChangeSolMatrix(newTable, 1, row, col))
+*/
 
 }
+
 
 const GameField = (props) => {
 
@@ -186,7 +200,7 @@ const GameField = (props) => {
             }}>  
 
              {/* Верхние подсказки */}
-          <div>{String(dragging)}</div>
+          <div></div>
 
           {VerticalTipsPlace(OGtable).map((str, ind) =>
             <div id={'V ' + ind}

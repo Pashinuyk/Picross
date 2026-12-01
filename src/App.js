@@ -11,7 +11,7 @@ const App = (props) => {
       console.log('Starts rendering!')
       return (
         <div className='App'>
-          <span>{lvlNum}</span>
+          <h2>Уровень {lvlNum+1}</h2>
           <GameField level={props.levels[lvlNum].content} />
           <LowerMenu lvlNum={lvlNum} maxLvl={props.levels.length} changer={changeLvlNum} />
         </div>
