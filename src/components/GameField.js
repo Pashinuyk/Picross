@@ -147,7 +147,7 @@ const ButtonAction = (OGtable, table, change, el, value) => {
   
   const newTable = table.map(row => [...row])
 
-  if (value == 0) {
+  if (value == 1) {
     if (OGtable[row][col] != 1) change(ChangeSolMatrix(newTable, 3, row, col))
     else change(ChangeSolMatrix(newTable, 1, row, col))
   }
@@ -170,6 +170,7 @@ const ButtonAction = (OGtable, table, change, el, value) => {
 }
 
 
+// Компонент
 const GameField = (props) => {
 
     const [OGtable, changeOGtable] = useState(props.level)
@@ -243,7 +244,7 @@ const GameField = (props) => {
                   <button id={ind1 + ' ' + ind2} 
                     onMouseDown={(e) => {
                       setDragging(true);
-                      ButtonAction(OGtable, solMatrix, changeSolution, e, e.button);
+                      ButtonAction(OGtable, solMatrix, changeSolution, e, e.buttons);
                     }}
                     onContextMenu={(e) => e.preventDefault()}
                     onMouseOver={(e) => {
